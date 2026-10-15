@@ -1,5 +1,5 @@
 # A LEARNING PROJECT.
-My very first react project, explored fundamentals of React, TypeScript, TailWind and MUI.
+My very first react project, explored fundamentals of React and TypeScript.
 -----------------------------------------------------------------------------------------
 ## GETTING STARTED
 Ensure you have [Node.js](https://nodejs.org/) installed.
@@ -20,10 +20,10 @@ npm run dev
 somehow navigate yourself to http://localhost:5173, I belive in you.
 -----------------------------------------------------------------------------------------
 OVERALL 
-Spread myself quite thin, barely scraped the surface of MUI and TypeScript,
+Spread myself quite thin, barely scraped the surface of MUI or TypeScript,
 lacked the time to properly refractor. Wrote some of the ugliest code known to man 
 (see < CheckoutForm > for the coding experience of a life-time!).
-Would've been happier if I focused on fewer things, still really enjoyed the process. 
+Would focus on fewer things if I had the chance to do this from scratch, still really enjoyed the process. 
 -----------------------------------------------------------------------------------------
 DEBOUNCE
 Implemented a debounce on the <Search> component. 
@@ -32,5 +32,5 @@ and displays products depending on that query.
 -----------------------------------------------------------------------------------------
 TRY-CATCH
 < fetchProducts > throws on HTTP-errors and propagates other potential errors to < useProductsData >,
-which wraps the fetch call in a try-catch that logs andcatches potential errors as well as
+which wraps the fetch call in a try-catch that logs and catches potential errors as well as
 dispatches ERROR action with state and proper a error message.
