@@ -1,36 +1,29 @@
 # A LEARNING PROJECT.
-My very first react project, explored fundamentals of React and TypeScript.
------------------------------------------------------------------------------------------
+My first React project: a basic webshop built as the exam project for the course *Advanced JavaScript* (Fullstack-utvecklare YH, Företagsuniversitetet).
+
+<img width="1147" height="796" alt="product_details" src="https://github.com/user-attachments/assets/a05b2e15-aadf-4f90-8dcb-e4b82498e5e3" />
+
 ## GETTING STARTED
-Ensure you have [Node.js](https://nodejs.org/) installed.
+Requires [Node.js](https://nodejs.org/)
 
-# 1. Clone the repository
-git clone <https://github.com/Unun42/fullstack-react-first-project.git>
-
-# 2. Navigate into the project directory
+```bash
+git clone https://github.com/Unun42/react-typescript-webshop.git
 cd fullstack-react-first-project
-
-# 3. Install dependencies (Vite, Tailwind, MUI, TypeScript)
 npm install
-
-# 4. Start the local development server
 npm run dev
+```
+Spring forth! Navigate to http://localhost:5173
 
-# 5. Spring forth!
-somehow navigate yourself to http://localhost:5173, I belive in you.
------------------------------------------------------------------------------------------
-OVERALL 
-Spread myself quite thin, barely scraped the surface of MUI or TypeScript,
-lacked the time to properly refractor. Wrote some of the ugliest code known to man 
-(see < CheckoutForm > for the coding experience of a life-time!).
-Would focus on fewer things if I had the chance to do this from scratch, still really enjoyed the process. 
------------------------------------------------------------------------------------------
-DEBOUNCE
-Implemented a debounce on the <Search> component. 
-When query state has initialized and not changed for 350ms then it sets a DebouncedQuery 
-and displays products depending on that query. 
------------------------------------------------------------------------------------------
-TRY-CATCH
-< fetchProducts > throws on HTTP-errors and propagates other potential errors to < useProductsData >,
-which wraps the fetch call in a try-catch that logs and catches potential errors as well as
-dispatches ERROR action with state and proper a error message.
+## REFLECTIONS
+Primary focus was React state management, component architecture, and TypeScript basics. Spread myself quite thin by tackling a lot of new concepts and libraries at once. Focusing on fewer things would've enabled me to bite deeper into interesting concepts and refractor more properly.
+
+I purposely avoided looking up standard practices for parts of the code to work on my coding intuition: which resulted in some wonderfully chaotic components. <CheckoutForm> is a prime example, featuring a custom regex conditional for every single input instead of a proper validation schema.
+
+Really enjoyed the process, nonetheless.
+
+## FEATURES
+- Product catalog fetched from DummyJSON
+- Search with filters and debounced input
+- Cart (add, decrement, remove)
+- Checkout form
+- Error handling with try-catch which propagates and state dispatch actions
