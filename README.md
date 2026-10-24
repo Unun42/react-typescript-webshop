@@ -8,7 +8,7 @@ Requires [Node.js](https://nodejs.org/)
 
 ```bash
 git clone https://github.com/Unun42/react-typescript-webshop.git
-cd fullstack-react-first-project
+cd react-typescript-webshop
 npm install
 npm run dev
 ```
@@ -17,7 +17,7 @@ Spring forth! Navigate to http://localhost:5173
 ## REFLECTIONS
 Primary focus was React state management, component architecture, and TypeScript basics. Spread myself quite thin by tackling a lot of new concepts and libraries at once. Focusing on fewer things would've enabled me to bite deeper into interesting concepts and refractor more properly.
 
-I purposely avoided looking up standard practices for parts of the code to work on my coding intuition: which resulted in some wonderfully chaotic components. <CheckoutForm> is a prime example, featuring a custom regex conditional for every single input instead of a proper validation schema.
+I purposely avoided looking up standard practices certain code to work on my coding intuition: which resulted in some wonderfully chaotic components. <CheckoutForm> is a prime example, featuring a custom regex conditional for every single input instead of a proper validation schema.
 
 Really enjoyed the process, nonetheless.
 
