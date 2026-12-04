@@ -98,6 +98,7 @@ img {
 @theme {
     --color-background: var(--bg);
     --color-surface: var(--surface);
+    --color-surface-2: var(--surface-2);
     --color-text: var(--text);
     --color-border: var(--border);
 

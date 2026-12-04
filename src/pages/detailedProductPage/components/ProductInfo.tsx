@@ -36,7 +36,7 @@ const ProductInfo = ({ product, onAddToCart }: ProductInfoProps) => {
                         mt-4
                         px-6 py-3
                         rounded-lg
-                        hover:bg-(--accent-hover)
+                        hover:bg-(--color-accent-hover)
                         text-(--color-text-on-accent)
                         bg-(--color-accent)
                         font-medium

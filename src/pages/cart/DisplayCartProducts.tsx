@@ -24,7 +24,7 @@ const DisplayCartProducts = () => {
                     p-6
                     text-(--color-text)/70
                 ">
-                    <h2 className="font-extrabold text-(color-text)">
+                    <h2 className="font-extrabold text-(--color-text)">
                         Your cart is still empty — may I entice you with some cat food?
                     </h2>
                 </div>
@@ -60,7 +60,7 @@ const DisplayCartProducts = () => {
                             </div>
 
                             {/* INFO */}
-                            <div className="pb-4 space-y-3 flex-1 mt">
+                            <div className="pb-4 space-y-3 flex-1">
                                 <h2 className="font-semibold text-lg">
                                     {p.title}
                                 </h2>

@@ -32,7 +32,7 @@ const DetailedProductPage = () => {
     
     const correctProduct = status.data.find((p) => p.id === Number(id));    // Number method as useParams return string
     if (!correctProduct) { 
-        return <h1 className="color-(--color-error)">~Product not found~</h1>; 
+        return <h1 className="font-bold text-(--color-error)">~Product not found~</h1>; 
     };
     
     // action object

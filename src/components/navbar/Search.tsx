@@ -7,7 +7,7 @@ import ProductCard from  "../ProductCard";
 const Search = () => {
     const [debouncedQuery, setDebouncedQuery] = useState("");   // debounced input
     const [query, setQuery] = useState("");                     // user input
-    const [isOpen, setIsOpen] = useState(false);                // search dropdown visability
+    const [isOpen, setIsOpen] = useState(false);                // search dropdown visibility
     const { status } = useProducts();                           // product context
 
     const handleQuery = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -26,10 +26,13 @@ const Search = () => {
 
     const products = status.data;
 
-    // matches eithercategory or title
+    // lowercase both sides so the search is case-insensitive
+    const searchTerm = debouncedQuery.trim().toLowerCase();
+
+    // matches either category or title
     const queriedProducts = products.filter((p) =>
-        p.category.toLowerCase().includes(debouncedQuery) ||
-        p.title.toLowerCase().includes(debouncedQuery)
+        p.category.toLowerCase().includes(searchTerm) ||
+        p.title.toLowerCase().includes(searchTerm)
     );
 
     // dropdown shown if open search and query not empty
@@ -53,7 +56,7 @@ const Search = () => {
                         border-2 border-(--color-border)
                         focus:outline-none
                         focus:ring-2
-                        focus:ring-(--focus)
+                        focus:ring-(--color-focus)
                         transition
                     "
                 />
@@ -93,7 +96,7 @@ const Search = () => {
                                         <ProductCard product={p} />
                                     </Box>
                                 ))) 
-                            : ( <Typography variant="body2" sx={{ px: 2, py: 1, backgroundColor: "var(--color-text)" }}>
+                            : ( <Typography variant="body2" sx={{ px: 2, py: 1, color: "var(--color-text)" }}>
                                     No results found.
                                 </Typography>
                             )

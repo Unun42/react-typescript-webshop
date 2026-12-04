@@ -11,7 +11,7 @@ const DisplayProducts = () => {
     }
 
     if (status.status === "error") {
-        return <h1 className="font-bold text-(--color-warning)">ERROR: {status.error}</h1>
+        return <h1 className="font-bold text-(--color-error)">ERROR: {status.error}</h1>
     }                        
 
     if (status.status !== "success") return null;
