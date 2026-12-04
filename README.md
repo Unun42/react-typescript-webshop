@@ -1,5 +1,5 @@
 # A LEARNING PROJECT.
-My first React project: a basic webshop built as the exam project for the course *Advanced JavaScript*.
+My first React project: a basic React SPA webshop  [`Live demo`](https://react-typescript-webshop-spa.netlify.app/)
 
 <img width="1147" height="796" alt="product_details" src="https://github.com/user-attachments/assets/a05b2e15-aadf-4f90-8dcb-e4b82498e5e3" />
 
