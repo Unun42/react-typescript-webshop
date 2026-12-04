@@ -29,7 +29,7 @@ const CartProvider = ({ children }: { children: React.ReactNode }) => {
     }, [state]);
 
     return (
-        // Exposes state object and dispatch to decendants for consummation
+        // Exposes state object and dispatch to descendants for consumption
         <CartContext.Provider value={{ state, dispatch }}>
             {children}
         </CartContext.Provider>

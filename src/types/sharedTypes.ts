@@ -11,7 +11,7 @@ export type ApiResponse = {
 // =========================
 // PRODUCTS
 // =========================
-// A singel entity in the shape I want for my UI
+// A single entity in the shape I want for my UI
 export type ProductItem = {
     id: number;
     title: string;

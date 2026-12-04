@@ -16,7 +16,7 @@ const ProductProvider = ({ children }: { children: React.ReactNode }) => {
     const [status, dispatch] = useReducer(productsReducer, initialStatus);
 
     return (
-        // Exposes state (status) object and dispatch to decendants for consummation
+        // Exposes state (status) object and dispatch to descendants for consumption
         <ProductsContext.Provider value={{ status, dispatch }}>
             {children}
         </ProductsContext.Provider>

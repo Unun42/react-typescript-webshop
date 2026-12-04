@@ -7,7 +7,7 @@ import useCart from "../hooks/useCart";
 type ProductCardProps = { product: ProductItem; }
 
 
-// just the shape, no need for actual context here
+// reusable product card, used on Home and in the search dropdown
 const ProductCard = ({ product }: ProductCardProps) => {
     const { dispatch } = useCart();
 
