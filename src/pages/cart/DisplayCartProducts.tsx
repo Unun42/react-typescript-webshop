@@ -7,11 +7,8 @@ const DisplayCartProducts = () => {
     const { dispatch } = useCart();
     const enrichedCart = useCartWithProducts();
 
-    // REMOVED AS TO BE ABLE TO LAND ON CART PAGE
-    // better fix would be: add idle state, and product context to storage
-    // if (enrichedArray.status === "loading") { return <h1 className="font-bold text-(--color-loading)">Still: LOADING!, LOADING!, LOADING! -- whaaat?!</h1>};
-
-    if (enrichedCart.status === "error") { return <h1 className="text-(--color-warning)">ERROR: {enrichedCart.error}</h1> };
+    if (enrichedCart.status === "loading") { return <h1 className="font-bold text-(--color-loading)">Loading...</h1> };
+    if (enrichedCart.status === "error") { return <h1 className="text-(--color-error)">ERROR: {enrichedCart.error}</h1> };
     if (enrichedCart.status !== "success") return null;
 
     // TODO: sub-components

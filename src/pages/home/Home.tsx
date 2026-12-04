@@ -1,11 +1,8 @@
 import DisplayProducts from "./DisplayProducts";
 import Navbar from "../../components/navbar/Navbar";
-import useProductsData from "../../hooks/useProductsData";
 
 
 function Home() {
-    useProductsData();  // handles full fetch lifecycle
-
     return (
         <>
             <Navbar />
