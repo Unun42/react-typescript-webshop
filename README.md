@@ -50,4 +50,4 @@ Components dispatch actions such as `{ type: "ADD", payload: { id, quantity } }`
 - Added emptying checkout cart through the reducer.
 - Removed dead code and unused dependencies.
 - No longer store creditcard numbers in localStorage.
-- Updated dependencies to fix vulnerabilities `npm run audit`.
+- Updated dependencies to fix vulnerabilities `npm audit fix`.
