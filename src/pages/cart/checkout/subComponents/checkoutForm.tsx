@@ -1,5 +1,6 @@
 import { useState } from "react";
 import styles from "./Marquee.module.css";
+import useCart from "../../../../hooks/useCart";
 
 
 type FormData = {
@@ -18,6 +19,7 @@ type FormErrors = {
 
 
 const CheckoutForm = () => {
+    const { dispatch } = useCart();
     const [ showMarquee, setShowMarquee ] = useState(false);
     const [ formErrors, setFormErrors ] = useState<FormErrors>({
         name:       null,
@@ -32,7 +34,8 @@ const CheckoutForm = () => {
     const [formData, setFormData] = useState<FormData>(() => {
         const isStored = localStorage.getItem("formData");
         
-        if (isStored) { return JSON.parse(isStored); }
+        // creditCard is reset in case an older version saved it
+        if (isStored) { return { ...JSON.parse(isStored), creditCard: "" }; }
 
         return {
             name: "",
@@ -50,7 +53,8 @@ const CheckoutForm = () => {
         };
 
         setFormData(newFormData);
-        localStorage.setItem("formData", JSON.stringify(newFormData));
+        // card number is sensitive, so it is never saved to localStorage
+        localStorage.setItem("formData", JSON.stringify({ ...newFormData, creditCard: "" }));
     };
 
 
@@ -65,14 +69,14 @@ const CheckoutForm = () => {
         };
 
         // ======================================
-        // UGLIEST FORM VALIDATION KNOWN TO MAN, brute forced and did not have time to pretty up
+        // Each field has its own length check and regex test
         // REGEX: u enables Unicode mode; needed for: \p{L} (any letter in any language), \p{N} (any digit)
         // NAME -------------------------------
         if (formData.name.trim().length < 2  || 
             formData.name.trim().length > 21 || 
             /[^\p{L}\s]/u.test(formData.name)
         )  {    validationErrors.name = 
-                    "3-20 letters required."
+                    "2-21 letters required."
                     console.error("formName error");
         }
 
@@ -81,7 +85,7 @@ const CheckoutForm = () => {
             formData.address.trim().length > 25 || 
             /[^\p{L}\p{N}\s]/u.test(formData.address)
         ) { validationErrors.address = 
-                "4-26 characters required.";
+                "3-25 letters or numbers required.";
                 console.error("formAddress error");
         }
 
@@ -91,7 +95,7 @@ const CheckoutForm = () => {
             /[^\p{N}\s]/u.test(formData.zipCode)
         ) { 
             validationErrors.zipCode = 
-                "6-10 numbers required.";
+                "5-9 numbers required.";
                 console.error("formZip error");
         }
 
@@ -101,7 +105,7 @@ const CheckoutForm = () => {
             /[^\p{L}\p{N}\s]/u.test(formData.creditCard)
         ) { 
             validationErrors.creditCard = 
-                "7-20 numbers required.";
+                "6-19 letters or numbers required.";
                 console.error("formCredit error");
         }
 
@@ -118,7 +122,7 @@ const CheckoutForm = () => {
         // show marquee, clear form/cart
         setShowMarquee(true);
         localStorage.removeItem("formData");
-        localStorage.removeItem("cart");
+        dispatch({ type: "CLEAR" });   // CartProvider saves the empty cart to localStorage
         setFormData({
             name: "",
             address: "",
@@ -128,7 +132,7 @@ const CheckoutForm = () => {
     };
 
 
-    // really really needed to be broken down into smaller components
+    // possible refactor: extract a reusable input component for the four fields
     return (
         <div
             className="

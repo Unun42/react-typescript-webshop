@@ -61,9 +61,14 @@ const cartReducer = (state: CartProducts, action: CartAction): CartProducts => {
                 p => p.id !== action.payload.id );
 
             return { products: updatedProducts };
-        }  
-            
-        default: return state; 
+        }
+
+        // empties the cart after a successful order
+        case "CLEAR": {
+            return { products: [] };
+        }
+
+        default: return state;
     };
 };
 export default cartReducer;

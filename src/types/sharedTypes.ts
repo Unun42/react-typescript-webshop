@@ -54,9 +54,9 @@ export type CartProduct = {
 // Actions the reducer can handle
 export type CartAction =
     | { type: "ADD";       payload: CartProduct }
-    | { type: "INCREMENT"; payload: CartProduct }
-    | { type: "DECREMENT"; payload: CartProduct } 
-    | { type: "REMOVE";    payload: CartProduct }; 
+    | { type: "DECREMENT"; payload: CartProduct }
+    | { type: "REMOVE";    payload: CartProduct }
+    | { type: "CLEAR" };
 
 
 // ==========================
