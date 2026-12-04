@@ -31,7 +31,7 @@ type HamburgerProps = {
 const Hamburger = ({ open, setIsOpen }: HamburgerProps) => {
     
     return (
-        <div className="md:hidden name:hamburger">
+        <div className="md:hidden">
             <HamburgerSling toggled={open} toggle={setIsOpen} />
         </div>
     );

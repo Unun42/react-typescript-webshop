@@ -17,7 +17,7 @@ const NavbarLinks = ({ open }: NavbarLinkProps) => {
                         transition
 
                         bg-(--color-accent)
-                        text-(--color--text-on-accent)
+                        text-(--color-text-on-accent)
                         hover:bg-(--color-surface)
                         hover:text-(--color-text)
                         ${isActive 

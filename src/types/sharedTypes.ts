@@ -11,7 +11,7 @@ export type ApiResponse = {
 // =========================
 // PRODUCTS
 // =========================
-// A singel entity in the shape I want for my UI
+// A single entity in the shape I want for my UI
 export type ProductItem = {
     id: number;
     title: string;
@@ -54,9 +54,9 @@ export type CartProduct = {
 // Actions the reducer can handle
 export type CartAction =
     | { type: "ADD";       payload: CartProduct }
-    | { type: "INCREMENT"; payload: CartProduct }
-    | { type: "DECREMENT"; payload: CartProduct } 
-    | { type: "REMOVE";    payload: CartProduct }; 
+    | { type: "DECREMENT"; payload: CartProduct }
+    | { type: "REMOVE";    payload: CartProduct }
+    | { type: "CLEAR" };
 
 
 // ==========================

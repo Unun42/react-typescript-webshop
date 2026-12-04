@@ -18,7 +18,7 @@ const cartReducer = (state: CartProducts, action: CartAction): CartProducts => {
                     if (isTarget) { 
                         return {   
                             ...action.payload,          // copy of product payload    
-                            quantity: p.quantity + 1    // with it's quantity increased by 1
+                            quantity: p.quantity + 1    // with its quantity increased by 1
                         }
                     }
 
@@ -35,8 +35,7 @@ const cartReducer = (state: CartProducts, action: CartAction): CartProducts => {
             }
         };
 
-        // used a reducer as I was reaching for a reducer out of curiosity, could've used several methods instead
-        // ended up creating it immutably before I realised that it's updates are local
+        // reduce() builds a new array instead of mutating the existing state
         case "DECREMENT": {
             // new array  of products
             const updatedProducts = state.products.reduce((accumulator, product) => {
@@ -61,15 +60,20 @@ const cartReducer = (state: CartProducts, action: CartAction): CartProducts => {
                 p => p.id !== action.payload.id );
 
             return { products: updatedProducts };
-        }  
-            
-        default: return state; 
+        }
+
+        // empties the cart after a successful order
+        case "CLEAR": {
+            return { products: [] };
+        }
+
+        default: return state;
     };
 };
 export default cartReducer;
 
 
-// PATTERNS - ¨foundation of every reducer case¨
+// PATTERNS - "foundation of every reducer case"
 // return { ...existingState, updatedField: newValue }
 // (state, event) => nextState
 // never mutate existing state

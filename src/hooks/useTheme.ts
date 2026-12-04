@@ -6,7 +6,7 @@ import ThemeContext from "../context/theme/ThemeContext";
 const useTheme = () => {
     const context = useContext(ThemeContext);
 
-    // Throws if consumed outside of ProductProvider
+    // Throws if consumed outside of ThemeProvider
     if (context === null) {
         throw new Error ("useTheme must be used within ThemeProvider's reach");
     }

@@ -7,11 +7,8 @@ const DisplayCartProducts = () => {
     const { dispatch } = useCart();
     const enrichedCart = useCartWithProducts();
 
-    // REMOVED AS TO BE ABLE TO LAND ON CART PAGE
-    // better fix would be: add idle state, and product context to storage
-    // if (enrichedArray.status === "loading") { return <h1 className="font-bold text-(--color-loading)">Still: LOADING!, LOADING!, LOADING! -- whaaat?!</h1>};
-
-    if (enrichedCart.status === "error") { return <h1 className="text-(--color-warning)">ERROR: {enrichedCart.error}</h1> };
+    if (enrichedCart.status === "loading") { return <h1 className="font-bold text-(--color-loading)">Loading...</h1> };
+    if (enrichedCart.status === "error") { return <h1 className="text-(--color-error)">ERROR: {enrichedCart.error}</h1> };
     if (enrichedCart.status !== "success") return null;
 
     // TODO: sub-components
@@ -27,7 +24,7 @@ const DisplayCartProducts = () => {
                     p-6
                     text-(--color-text)/70
                 ">
-                    <h2 className="font-extrabold text-(color-text)">
+                    <h2 className="font-extrabold text-(--color-text)">
                         Your cart is still empty — may I entice you with some cat food?
                     </h2>
                 </div>
@@ -63,7 +60,7 @@ const DisplayCartProducts = () => {
                             </div>
 
                             {/* INFO */}
-                            <div className="pb-4 space-y-3 flex-1 mt">
+                            <div className="pb-4 space-y-3 flex-1">
                                 <h2 className="font-semibold text-lg">
                                     {p.title}
                                 </h2>

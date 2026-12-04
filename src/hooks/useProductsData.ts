@@ -25,19 +25,19 @@ const useProductsData = () => {
                     type: "ERROR", 
                     // if err actual error constructor, then err.message, otherwise unknown
                     error: err instanceof Error ? err.message : "unknown error in useProductsData"
-                })    // CHANGED AFTER SUBMIT DATE, MISSED THE ENDING PARENTHASES !!!
+                });
             };
         };
 
         // run once when hook mounts as dispatch is stable
         loadProducts();
-    }, [dispatch]); 
+    }, [dispatch]);
 
     // expose product state and dispatch
     return { status, dispatch };
 };
 export default useProductsData;
 
-// was created when I had ambitions of creating an actually clean project, 
-// allows fetchProducts() to only preform the HTTP request
-// while this hook decides WHEN to fetch and how state should change 
+// separation of concerns: fetchProducts() only performs the HTTP request,
+// while this hook decides WHEN to fetch and how state should change
+// used once in App.tsx so the data is available on every route

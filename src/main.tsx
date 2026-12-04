@@ -7,7 +7,7 @@ import ThemeProvider from "./context/theme/ThemeProvider";
 import ProductProvider from "./context/product/ProductsProvider";
 import CartProvider from "./context/cart/CartProvider";
 
-// StrictMode: renders twice, used for error handling
+// StrictMode: renders components twice in development to surface bugs early
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
         <BrowserRouter>

@@ -8,14 +8,14 @@ import ProductInfo from "./components/ProductInfo";
 import ReviewsSection from "./components/Reviews";
 
 
-// useParams returns an object of key/valuepairs of the dynamic params 
+// useParams returns an object of key/value pairs of the dynamic params 
 // from the current URL that were matched by the routes, child routes inherit all params (in this case (:id))
 
-// page user is routed to if product interracted with from Home, used to be all cards before I remade UI and ran out of time
+// page the user is routed to when a product is opened from Home or the search
 const DetailedProductPage = () => {
     const { dispatch } = useCart();
     const { status } = useProducts();
-    const [selectedImage, setSelectedImage] = useState(0);  // should be null??
+    const [selectedImage, setSelectedImage] = useState(0);  // index of the image shown in the large view
     const { id } = useParams();
 
     if (!id) { return <h1 className="font-bold text-(--color-error)">~Product not found~</h1>; };   // if dynamic id not found
@@ -32,7 +32,7 @@ const DetailedProductPage = () => {
     
     const correctProduct = status.data.find((p) => p.id === Number(id));    // Number method as useParams return string
     if (!correctProduct) { 
-        return <h1 className="color-(--color-error)">~Product not found~</h1>; 
+        return <h1 className="font-bold text-(--color-error)">~Product not found~</h1>; 
     };
     
     // action object

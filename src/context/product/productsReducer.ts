@@ -16,7 +16,3 @@ const productsReducer = (status: ProductsStatus, action: ProductsAction): Produc
     };
 };
 export default productsReducer;
-
-// should've created an "idle" state 
-// usecase: user refreshes/links anything but Home page
-// would've used dispatched things like reroutes

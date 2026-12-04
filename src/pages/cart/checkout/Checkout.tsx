@@ -2,19 +2,19 @@ import { useState, useRef } from "react";
 import { FakeAuthButtons, CheckoutItem } from "./subComponents/subComponents";
 import useCartWithProducts from "../../../hooks/useCartWithProducts";
 import CheckoutForm from "./subComponents/checkoutForm";
-// useForm (external) seems like a great way to refractor
+// possible refactor: a form library such as React Hook Form (useForm)
 
 
 function Checkout() {
     const [ checkoutContent, setCheckoutContent ] = useState<React.ReactNode>(null);
-    const dialogRef = useRef<HTMLDialogElement>(null);    // what does useRef do again???
+    const dialogRef = useRef<HTMLDialogElement>(null);    // reference to the <dialog> element, used to call its built-in methods
 
     // HTML's <dialog> had built in methods and accessibility I wanted to test
     const toggleCheckoutDialog = () => {
         if (!dialogRef.current) { return; }
         if (dialogRef.current.hasAttribute("open")) { // if hasAttribute open
-            dialogRef.current.close()                 // then close (inherent <diglog> method)
-        } else { dialogRef.current.showModal(); }     // else showModal (inherent <diglog> method)
+            dialogRef.current.close()                 // then close (built-in <dialog> method)
+        } else { dialogRef.current.showModal(); }     // else showModal (built-in <dialog> method)
     };
 
     return (

@@ -2,7 +2,7 @@ import type { ProductItem, ApiResponse } from "../types/sharedTypes";
 import transformProducts from "./transformProducts";
 
 
-// Clean; only fetches, even throws error to be squeaky clean
+// Only performs the HTTP request; throws on a failed response so the caller handles the error
 const fetchProducts = async (): Promise<ProductItem[]> => {
         const res = await fetch("https://dummyjson.com/products?limit=40&skip=9");
         if (!res.ok) { throw new Error(`HTTP-error: ${res.status}`) }

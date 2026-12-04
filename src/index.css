@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* USED TO DEBUGG UI */
+/* Debug outlines for UI layout, uncomment when needed */
 /*   
 *, ::before, ::after {
   outline: dashed 1px rgb(from currentColor r g b / .25);
@@ -9,7 +9,7 @@
  */
 
 
-/* heard this was nice, need to doublecheck */
+/* smoother font rendering on macOS */
 html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -98,6 +98,7 @@ img {
 @theme {
     --color-background: var(--bg);
     --color-surface: var(--surface);
+    --color-surface-2: var(--surface-2);
     --color-text: var(--text);
     --color-border: var(--border);
 
@@ -122,13 +123,10 @@ img {
 
 
 
-/* WOULD BE COOL TO USE AND EXTEND TAILWIND THEMES AND APPLY THEM AS MY STYLING */ 
-/* https://www.youtube.com/watch?v=JEJbSGtZxOw
-    contrast-color() easy adaption across themes--
-
-AUTO COLORS: text etc
-https://www.youtube.com/watch?v=JEJbSGtZxOw 
-*/ 
+/* Idea for later: extend Tailwind themes further, and use contrast-color()
+   for text colors that adapt automatically across themes
+   https://www.youtube.com/watch?v=JEJbSGtZxOw
+*/
 
 /* 
 dvh - dynamic = 
@@ -137,13 +135,4 @@ svh - small =
     on phones, assumes that elements are open at top 
 lvh - large = 
     assumes the elements at top are closed
-*/
-
-/* DEFAULT WITH TAILWIND??
-*, ::before, ::after { 
-    box-sizing: border-box; 
-    margin: 0;
-    padding: 0;
-    font: inherit;
-} 
 */

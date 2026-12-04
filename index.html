@@ -16,8 +16,6 @@
                 OR: not saved And preference is dark, 
             THEN: add dark class
             ELSE: remove dark class                                                 */
-
-/*          Can maybe use useLayoutEffect instead of this??                         */ 
             const savedTheme = localStorage.getItem("theme");
             const userPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
