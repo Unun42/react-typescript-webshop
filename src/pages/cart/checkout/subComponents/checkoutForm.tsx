@@ -99,7 +99,7 @@ const CheckoutForm = () => {
                 console.error("formZip error");
         }
 
-        // CREDITCARD (should be between 13-19) -----
+        // CREDITCARD (6-19 letters or numbers) -----
         if (formData.creditCard.trim().length < 6 || 
             formData.creditCard.trim().length > 19 ||
             /[^\p{L}\p{N}\s]/u.test(formData.creditCard)

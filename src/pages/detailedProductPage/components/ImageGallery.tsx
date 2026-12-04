@@ -16,7 +16,9 @@ const ImageGallery = ({images, title, selectedImage, setSelectedImage}: ImageGal
                 rounded-xl
             ">
                 <img
-                    src={images[selectedImage]}
+                    // falls back to the first image if the selected index doesn't exist,
+                    // e.g. after switching to a product with fewer images via search
+                    src={images[selectedImage] ?? images[0]}
                     alt={title}
                     className="
                         w-full

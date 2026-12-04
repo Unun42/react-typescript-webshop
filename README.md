@@ -17,15 +17,15 @@ npm run dev
 Spring forth! Navigate to http://localhost:5173
 
 ## REFLECTIONS
-The main focus was React state management, component architecture and TypeScript fundamentals. I took on many new concepts and libraries at once, which spread my focus thin. Concentrating on fewer would have let me go deeper into the most interesting ones and refactor more thoroughly.
+Primary focus was React state management, component architecture, and TypeScript basics. Spread myself quite thin by tackling a lot of new concepts and libraries at once. Focusing on fewer things would've enabled me to bite deeper into interesting concepts and refractor more properly.
 
-For some parts I deliberately avoided looking up standard practices, to train my own problem-solving. As a result, some components are less structured than they should be. `CheckoutForm` is the clearest example: every input has its own regex check instead of a shared validation schema.
+I purposely avoided looking up standard practices certain code to work on my coding intuition: which resulted in some wonderfully chaotic components. <CheckoutForm> is a prime example, featuring a custom regex conditional for every single input instead of a proper validation schema.
 
-I really enjoyed the process.
+Really enjoyed the process, nonetheless.
 
 ## FEATURES
 - Product catalog fetched from DummyJSON
 - Search with filters and debounced input
 - Cart (add, decrement, remove)
 - Checkout form
-- Error handling with try/catch and loading, error and success states dispatched to a reducer
+- Error handling with try-catch which propagates and state dispatch actions

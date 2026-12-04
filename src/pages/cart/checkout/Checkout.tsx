@@ -81,7 +81,7 @@ const CheckoutContent = () => {
                 "
             >
                 {/* HEADER */}
-                <h1 className="text-2xl font-bold text-(--color-text)">Checkout</h1>
+                <h1 className="text-2xl font-bold text-(--color-text)">Checkout & Stuffs</h1>
 
                 {/* ITEMS */}
                 <div
